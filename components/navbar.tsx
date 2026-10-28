@@ -29,7 +29,7 @@ if (!mounted) return null
         <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex h-16 items-center justify-between">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="md:hidden dark:hover:bg-white/10" onClick={toggleMenu}>
+          <Button variant="ghost" size="icon" className="lg:hidden dark:hover:bg-white/10" onClick={toggleMenu}>
             <Menu className="h-6 w-6" />
             <span className="sr-only">Toggle menu</span>
           </Button>
@@ -47,8 +47,8 @@ if (!mounted) return null
         </div>
 
         <nav className={`${isMenuOpen ? "flex" : "hidden"
-                          } absolute top-16 left-0 right-0 flex-col gap-4 border-b p-6 md:static md:flex md:flex-row md:items-center md:border-0 md:p-0
-                          bg-white dark:bg-slate-900 shadow-xl md:bg-transparent md:shadow-none`}>
+                          } absolute top-16 left-0 right-0 flex-col gap-4 border-b p-6 lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:p-0
+                          bg-white dark:bg-slate-900 shadow-xl lg:bg-transparent lg:shadow-none`}>
           <Link href="/" className="text-muted-foreground hover:text-foreground" onClick={() => setIsMenuOpen(false)}>Inicio</Link>
           <Link href="/servicios" className="text-muted-foreground hover:text-foreground" onClick={() => setIsMenuOpen(false)}>Servicios</Link>
           <Link href="/tienda" className="text-muted-foreground hover:text-foreground" onClick={() => setIsMenuOpen(false)}>Tienda</Link>
