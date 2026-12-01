@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { EmailText } from "@/components/common/email-text"
 
 export const metadata: Metadata = {
   title: "Política de privacidad | Astrokaleido",
@@ -32,7 +33,7 @@ export default function PoliticaPrivacidadPage() {
               <li><strong>Titular:</strong> Sylvia Llorente Suárez (Astrokaleido)</li>
               <li><strong>NIF:</strong> 45960967K</li>
               <li><strong>Domicilio:</strong> Calle Segre, 76-84. 08030 Barcelona</li>
-              <li><strong>Email:</strong> hola@astrokaleido.com</li>
+              <li><strong>Email:</strong> <EmailText /></li>
               <li><strong>Web:</strong> astrokaleido.com</li>
             </ul>
 
@@ -95,7 +96,7 @@ export default function PoliticaPrivacidadPage() {
             <p>
               Tienes derecho a acceder, rectificar, suprimir, limitar, oponerte al tratamiento y a la
               portabilidad de tus datos. Puedes ejercerlos enviando un email a{" "}
-              <a href="mailto:hola@astrokaleido.com">hola@astrokaleido.com</a> adjuntando
+              <a href="mailto:hola@astrokaleido.com"><EmailText /></a> adjuntando
               copia de tu DNI.
             </p>
             <p>
@@ -115,7 +116,7 @@ export default function PoliticaPrivacidadPage() {
               psicológica, herramientas de autodescubrimiento y novedades de Astrokaleido. El envío
               se realiza únicamente con tu consentimiento expreso y puedes darte de baja en cualquier
               momento haciendo clic en el enlace de baja de cualquier email o escribiendo a{" "}
-              <a href="mailto:hola@astrokaleido.com">hola@astrokaleido.com</a> con el asunto
+              <a href="mailto:hola@astrokaleido.com"><EmailText /></a> con el asunto
               «Baja newsletter».
             </p>
 
