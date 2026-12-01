@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { EmailText } from "@/components/common/email-text"
 
 export const metadata: Metadata = {
   title: "Aviso legal | Astrokaleido",
@@ -33,7 +34,7 @@ export default function AvisoLegalPage() {
               <li><strong>NIF:</strong> 45960967K</li>
               <li><strong>Domicilio:</strong> Calle Segre, 76-84. 08030 Barcelona</li>
               <li><strong>Teléfono:</strong> 628 840 747</li>
-              <li><strong>Email:</strong> hola@astrokaleido.com </li>
+              <li><strong>Email:</strong> <EmailText /></li>
               <li><strong>Web:</strong> astrokaleido.com</li>
             </ul>
 

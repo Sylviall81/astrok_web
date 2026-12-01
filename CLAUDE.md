@@ -31,6 +31,7 @@ Web de astrología psicológica: servicios con reserva, tienda de infoproductos,
 ## Reglas y trampas conocidas
 
 - **No uses jsdom ni isomorphic-dompurify**: dan 500 en las funciones serverless de Vercel (`ERR_REQUIRE_ESM`). Para sanear HTML usa `sanitize-html` (`lib/sanitize.ts`).
+- **Emails en texto suelto**: Cloudflare (delante de Vercel) reescribe cualquier `usuario@dominio` que vea en el HTML como `[email protected]`, y el HTML deja de coincidir con el de React (error de hidratación #418). Para mostrar un email como texto usa `<EmailText />` (`components/common/email-text.tsx`); en enlaces `mailto:` no da problema.
 - Analítica: GA4 con Consent Mode. `gtag.js` no se carga hasta que hay consentimiento real. Los botones del banner de cookies son violeta sólido `#4a3f74`.
 - Newsletter: la de la portada sigue en Resend; la landing del curso usa Brevo. Migración pendiente.
 - Blog: no cambies slugs sin añadir redirect 301 y actualizar enlaces internos. Los 12 signos zodiacales ya tienen 308 definitivo.

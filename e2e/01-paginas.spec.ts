@@ -1,12 +1,5 @@
 import { test, expect, sinImagenesRotas, sinScrollHorizontal } from "./helpers"
 
-// Fallos conocidos de la web (no del CMS). Se anotan en el informe pero no tumban la prueba.
-// aviso-legal y politica-privacidad: error de hidratación de React #418 (HTML del servidor distinto al del cliente).
-const ERROR_CONOCIDO: Record<string, RegExp> = {
-  "/aviso-legal": /React error #418/,
-  "/politica-privacidad": /React error #418/,
-}
-
 const PAGINAS = [
   { ruta: "/", titulo: /Astrokaleido/i },
   { ruta: "/servicios", titulo: /Servicios/i },
@@ -29,9 +22,6 @@ for (const { ruta, titulo } of PAGINAS) {
     await expect(page.locator("h1").first()).toBeVisible()
     await sinImagenesRotas(page)
     await sinScrollHorizontal(page)
-    const conocido = ERROR_CONOCIDO[ruta]
-    const nuevos = errores.filter((e) => !(conocido && conocido.test(e)))
-    if (nuevos.length < errores.length) test.info().annotations.push({ type: "error conocido", description: String(conocido) })
-    expect(nuevos, nuevos.join("\n")).toEqual([])
+    expect(errores, errores.join("\n")).toEqual([])
   })
 }
