@@ -43,6 +43,7 @@ Pagos y webhooks (`api/checkout`, `api/webhook`, `api/cal-webhook`), URLs firmad
 
 ## Flujo de trabajo
 
+- Al empezar una sesión, mira `git log -5` y `git status` antes de proponer nada: puede haber otra sesión de Claude (VS Code o terminal) que haya cambiado o commiteado cosas. Lo que dice el repositorio manda sobre lo que recuerde la conversación.
 - Ramas: `main` es producción. `landing-curso` ya está fusionada en `main` (2026-11-26). Trabaja en la rama actual.
 - Cuando la usuaria da por bueno un bloque de cambios, haz commit sin preguntar en la rama de trabajo. Merge y push siempre se piden antes.
 - Commits en español con prefijo convencional (`feat:`, `fix:`, …).
