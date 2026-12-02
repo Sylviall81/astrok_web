@@ -69,6 +69,10 @@ export default function PoliticaPrivacidadPage() {
                 aceptación en el formulario de suscripción (art. 6.1.a RGPD).
               </li>
               <li>
+                <strong>Preinscripción al curso:</strong> tu consentimiento expreso al aceptar la
+                política de privacidad en el formulario de preinscripción (art. 6.1.a RGPD).
+              </li>
+              <li>
                 <strong>Contacto:</strong> consentimiento del interesado o interés legítimo
                 (art. 6.1.a y 6.1.f RGPD).
               </li>
