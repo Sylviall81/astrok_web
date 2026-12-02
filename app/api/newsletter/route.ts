@@ -12,14 +12,35 @@ export async function POST(req: Request) {
     )
   }
 
-  const { error } = await resend.contacts.create({
-    audienceId: process.env.RESEND_AUDIENCE_ID!,
-    email: data.email,
-    unsubscribed: false,
-  })
+    const apiKey = process.env.BREVO_API_KEY
+  const listId = Number(process.env.BREVO_NEWSLETTER_LIST_ID)
 
-  if (error) {
-    console.error("[newsletter] Error guardando contacto en Resend:", error)
+  if (!apiKey || !listId) {
+    console.error("[newsletter] Faltan BREVO_API_KEY o BREVO_NEWSLETTER_LIST_ID")
+    return new Response(
+      JSON.stringify({ message: "Error al procesar la suscripción." }),
+      { status: 503 }
+    )
+  }
+
+  // updateEnabled: si el correo ya existe en Brevo, solo se añade a la lista de newsletter
+  let res: Response
+  try {
+    res = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email: String(data.email).trim().toLowerCase(), listIds: [listId], updateEnabled: true }),
+    })
+  } catch (err) {
+    console.error("[newsletter] No se pudo conectar con Brevo:", err)
+    return new Response(
+      JSON.stringify({ message: "Error al procesar la suscripción." }),
+      { status: 502 }
+    )
+  }
+
+  if (!res.ok) {
+    console.error("[newsletter] Error guardando contacto en Brevo:", res.status, await res.text())
     return new Response(
       JSON.stringify({ message: "Error al procesar la suscripción." }),
       { status: 500 }

@@ -18,7 +18,7 @@ export default function PoliticaPrivacidadPage() {
           <h1 className="text-4xl md:text-5xl font-lato font-bold text-primary mb-4">
             Política de Privacidad
           </h1>
-          <p className="text-sm text-secondary mb-10">Última actualización: 2025</p>
+          <p className="text-sm text-secondary mb-10">Última actualización: diciembre de 2026</p>
 
           <div className="prose prose-lg max-w-none">
             <p>
@@ -45,6 +45,11 @@ export default function PoliticaPrivacidadPage() {
               <li>
                 <strong>Newsletter:</strong> envío de contenido sobre astrología psicológica,
                 herramientas de autodescubrimiento y novedades del servicio.
+              </li>
+              <li>
+                <strong>Preinscripción al curso:</strong> gestión de tu solicitud (nombre, correo y las
+                respuestas que nos das en el formulario) y envío de la información del curso y de la
+                clase abierta.
               </li>
               <li>
                 <strong>Contacto:</strong> gestión y respuesta a las consultas recibidas a través
@@ -86,8 +91,9 @@ export default function PoliticaPrivacidadPage() {
             </h2>
             <p>
               Tus datos no serán cedidos a terceros salvo obligación legal. Para la gestión del
-              newsletter utilizamos Resend, servicio de envío de email que opera bajo las garantías
-              adecuadas conforme al RGPD.
+              newsletter y de la preinscripción al curso utilizamos Brevo, servicio de envío de email.
+              Para los avisos internos y las respuestas del formulario de contacto utilizamos Resend.
+              Ambos operan bajo las garantías adecuadas conforme al RGPD.
             </p>
 
             <h2 className="text-2xl font-lato font-semibold text-primary mt-8 mb-4">
