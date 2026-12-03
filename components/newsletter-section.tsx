@@ -7,6 +7,7 @@ export default function NewsletterSection() {
   
   const [gdprConsent, setGdprConsent] = useState(false)
   const [email, setEmail] = useState("")
+  const [name, setName] = useState("")
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState<{
     type: "success" | "error" | null
@@ -33,6 +34,7 @@ export default function NewsletterSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
+          name,
           source: "newsletter_section",
           gdpr_consent: gdprConsent,
         }),
@@ -44,6 +46,7 @@ export default function NewsletterSection() {
 
       setStatus({ type: "success", message: "¡Te has suscrito con éxito! 🌙" })
       setEmail("")
+      setName("")
       setGdprConsent(false)
     } catch {
       setStatus({ type: "error", message: "Hubo un error al procesar tu suscripción." })
@@ -64,6 +67,16 @@ export default function NewsletterSection() {
           </p>
 
           <form onSubmit={handleSubmit} className="max-w-md mx-auto">
+            {/* Nombre opcional */}
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Tu nombre (opcional)"
+              maxLength={60}
+              autoComplete="given-name"
+              className="w-full mb-2 px-4 py-3 rounded-md text-body focus:outline-none focus:ring-2 focus:ring-accent"
+            />
             {/* Fila: input + botón */}
             <div className="flex flex-row gap-2">
               <input
