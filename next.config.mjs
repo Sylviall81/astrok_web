@@ -3,6 +3,13 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Enlace corto para compartir la newsletter en redes. Se le puede
+        // añadir ?utm_source=... al final y se conserva.
+        source: "/newsletter",
+        destination: "/#newsletter",
+        permanent: false,
+      },
+      {
         source: "/wp-content/uploads/:path*",
         destination: "https://cms.astrokaleido.com/wp-content/uploads/:path*",
         permanent: false,
