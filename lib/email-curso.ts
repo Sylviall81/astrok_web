@@ -66,7 +66,7 @@ export function buildCursoEmail(opts: {
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0; padding:0; background-color:#ede8f3;">
+<body style="margin:0; padding:0; background-color:#F6F5EF;">
   <div style="max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; font-family:Georgia,serif; color:#2c2c2c;">
     <img src="${appUrl}/email/cabecera-curso.png" width="600" alt="Tu carta natal: de las partes al todo" style="display:block; width:100%; max-width:600px; height:auto;">
     <div style="padding:40px 48px 48px;">
@@ -74,7 +74,7 @@ export function buildCursoEmail(opts: {
     ${p("¡Gracias por apuntarte al curso! Me alegra mucho que quieras acompañarnos en esta experiencia.")}
     ${p("Tu inscripción ya está confirmada. Aquí tienes la información más importante para que la tengas a mano:")}
 
-    <div style="background:#f5f2f9; border-radius:6px; padding:16px 24px; margin:0 0 24px;">
+    <div style="background:#F6F5EF; border-radius:6px; padding:16px 24px; margin:0 0 24px;">
       <table role="presentation" cellspacing="0" cellpadding="0" style="width:100%; border-collapse:collapse;">
         ${fila("Inicio", "Sábado 16 de enero de 2027")}
         ${fila("Horario", "Sábados, de 11:00 a 13:00, hora de Barcelona")}
