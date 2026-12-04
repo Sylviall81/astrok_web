@@ -18,7 +18,7 @@ import {
 import { SCROLL_ANCLA, SeccionCielo } from "./marcadores"
 import CartaEnCapas from "./carta-en-capas"
 import ClaseAbiertaBoton from "./clase-abierta-boton"
-import { EDICION } from "./edicion"
+import { EDICION, ENLACE_INSCRIPCION, PRECIOS } from "./edicion"
 import PreinscripcionForm from "./preinscripcion-form"
 
 export { NavegacionCurso } from "./navegacion-curso"
@@ -134,15 +134,16 @@ export function Cabecera() {
           </ul>
           <p className="max-w-2xl mx-auto text-base md:text-lg text-white/90 leading-relaxed mb-5 md:mb-6">
             <strong className="mb-1 block text-xl font-semibold text-white md:text-2xl">
-              Apertura de inscripciones en diciembre
+              Inscripciones abiertas
             </strong>
-            Apúntate a la lista, sin compromiso, y entérate de todos los detalles y de la oferta de lanzamiento.
+            Precio de pronto pago hasta el {PRECIOS.prontoPago.hasta}: {PRECIOS.prontoPago.total} en total, o dos
+            pagos de {PRECIOS.prontoPago.plazo}.
           </p>
           <a
-            href="#preinscripcion"
+            href={ENLACE_INSCRIPCION}
             className="inline-block bg-white text-primary rounded-lg font-lora font-semibold transition-all hover:bg-accent hover:text-white text-lg px-10 py-3.5 md:py-4 shadow-md"
           >
-            Apúntame
+            Me apunto
           </a>
           <p className="mt-4 md:mt-5 text-sm text-white/75">
             ¿Quieres probar antes de decidir?{" "}
@@ -604,24 +605,30 @@ export function Precio() {
           Edición {EDICION.anio} · {EDICION.maxPersonas} plazas
         </p>
         <h2 className={`${TITULO} !text-white mb-4`}>
-          <span className="block text-2xl md:text-3xl">Abro inscripciones en</span>
-          <span className="block text-5xl font-bold italic text-dorado md:text-7xl lg:text-6xl">diciembre</span>
+          <span className="block text-2xl md:text-3xl">Ya están abiertas las</span>
+          <span className="block text-5xl font-bold italic text-dorado md:text-7xl lg:text-6xl">inscripciones</span>
         </h2>
-        <p className="font-lato italic text-2xl text-white/90 max-w-2xl mx-auto mb-8">
-          <span className="block">
-            <strong className="font-bold">Apúntate a la lista</strong>, sin compromiso,
-          </span>
-          y recibe antes que nadie el enlace de inscripción con la
-          <span className="block">
-            <strong className="font-bold">oferta de lanzamiento</strong>.
-          </span>
+        <p className="font-lato italic text-2xl text-white/90 max-w-2xl mx-auto mb-2">
+          <strong className="font-bold">{PRECIOS.prontoPago.total}</strong> hasta el {PRECIOS.prontoPago.hasta}
+        </p>
+        <p className="font-lato text-lg text-white/80 max-w-2xl mx-auto mb-1">
+          o dos pagos de {PRECIOS.prontoPago.plazo}, sin recargo.
+        </p>
+        <p className="font-lato text-base text-white/70 max-w-2xl mx-auto mb-8">
+          Desde el {PRECIOS.normal.desde}: {PRECIOS.normal.total} (o dos pagos de {PRECIOS.normal.plazo}). IVA incluido.
         </p>
         <a
-          href="#preinscripcion"
+          href={ENLACE_INSCRIPCION}
           className="inline-block bg-white text-primary rounded-lg font-lora font-semibold transition-all hover:bg-accent hover:text-white text-lg px-10 py-4"
         >
-          Apúntame
+          Me apunto
         </a>
+        <p className="mt-5 text-sm text-white/75">
+          ¿Prefieres que te cuente antes?{" "}
+          <a href="#preinscripcion" className="whitespace-nowrap underline decoration-white/40 underline-offset-4 hover:text-white">
+            Déjame tus datos
+          </a>
+        </p>
       </div>
     </SeccionCielo>
   )
@@ -835,13 +842,14 @@ export function PreguntasFrecuentes() {
       pregunta: "¿Cuánto cuesta?",
       respuesta: (
         <>
-          El precio y la oferta de lanzamiento se comunicarán al abrir las inscripciones, en diciembre. Quienes estén
-          en la lista recibirán primero el enlace de inscripción.{" "}
+          {PRECIOS.prontoPago.total} hasta el {PRECIOS.prontoPago.hasta} (precio de pronto pago), o dos pagos de{" "}
+          {PRECIOS.prontoPago.plazo} sin recargo. Desde el {PRECIOS.normal.desde}: {PRECIOS.normal.total}, o dos pagos
+          de {PRECIOS.normal.plazo}. IVA incluido.{" "}
           <a
-            href="#preinscripcion"
+            href={ENLACE_INSCRIPCION}
             className="whitespace-nowrap font-medium text-primary underline decoration-dorado/70 underline-offset-4 transition-colors hover:decoration-primary dark:text-accent"
           >
-            Apúntame a la lista →
+            Me apunto →
           </a>
         </>
       ),
@@ -849,7 +857,7 @@ export function PreguntasFrecuentes() {
     {
       pregunta: "¿Dejar mis datos me reserva una plaza?",
       respuesta:
-        "No. La plaza se reserva al inscribirte. Dejar tus datos sirve para que te avise cuando abran las inscripciones.",
+        "No. La plaza se reserva al inscribirte. Dejar tus datos sirve para que te escriba con más información y te avise de la clase abierta.",
     },
     {
       pregunta: "¿Puedo pagar a plazos?",
@@ -916,7 +924,7 @@ export function Preinscripcion() {
         <div className={`${TARJETA} ${TARJETA_BLANCA} max-w-3xl mx-auto p-6 md:p-10`}>
           <Encabezado
             titulo="¿Te interesa? Cuéntame"
-            subtitulo="Déjame tus datos y estarás entre quienes primero reciban la oferta de lanzamiento y el enlace de inscripción."
+            subtitulo="¿Prefieres que te cuente antes de decidir? Déjame tus datos y te escribiré con más información y el aviso de la clase abierta."
             centrado
           />
           <PreinscripcionForm />
