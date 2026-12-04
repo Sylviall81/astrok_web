@@ -3,6 +3,7 @@ import Stripe from "stripe"
 import { Resend } from "resend"
 import { getProductDownloads, getVariationDownloads } from "@/lib/woocommerce"
 import { signDownloadUrl } from "@/lib/signed-url"
+import { buildCursoEmail } from "@/lib/email-curso"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2024-06-20" })
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -71,19 +72,37 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const isServicio = downloadLinks.length === 0
+  // Los cursos llevan en la sesión de Stripe la versión de condiciones aceptada (la pone /api/checkout)
+  const esCurso = Boolean(session.metadata?.condiciones_version)
+  const isServicio = !esCurso && downloadLinks.length === 0
+  const fraccionado = lineItems.some((item) => /fraccionad/i.test((item.price?.product as Stripe.Product)?.name ?? ""))
+  const fechaAceptacion = new Date(session.metadata?.aceptacion_fecha ?? Date.now()).toLocaleString("es-ES", {
+    timeZone: "Europe/Madrid",
+    dateStyle: "long",
+    timeStyle: "short",
+  })
 
   if (customerEmail) {
     const { error: customerEmailError } = await resend.emails.send({
       from: FROM,
       replyTo: REPLY_TO,
       to: customerEmail,
-      subject: isServicio
-        ? "Hemos recibido tu solicitud de sesión"
-        : "Acceso a tu contenido — gracias por tu confianza",
-      html: isServicio
-        ? buildServicioEmail(customerName)
-        : buildInfoproductoEmail(customerName, downloadLinks),
+      subject: esCurso
+        ? "Tu inscripción al curso «Tu carta natal: de las partes al todo»"
+        : isServicio
+          ? "Hemos recibido tu solicitud de sesión"
+          : "Acceso a tu contenido — gracias por tu confianza",
+      html: esCurso
+        ? buildCursoEmail({
+            name: customerName,
+            appUrl: APP_URL,
+            fraccionado,
+            fechaAceptacion,
+            inicioAnticipado: session.metadata?.inicio_anticipado_solicitado === "si",
+          })
+        : isServicio
+          ? buildServicioEmail(customerName)
+          : buildInfoproductoEmail(customerName, downloadLinks),
     })
     if (customerEmailError) {
       console.error("[webhook] Error enviando email al cliente:", customerEmailError)
@@ -101,7 +120,7 @@ export async function POST(req: NextRequest) {
     from: FROM,
     replyTo: REPLY_TO,
     to: SYLVIA_EMAIL,
-    subject: `Nueva venta — ${isServicio ? "Sesión" : "Infoproducto"}`,
+    subject: `Nueva venta — ${esCurso ? "Curso" : isServicio ? "Sesión" : "Infoproducto"}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 500px;">
         <h2 style="color: #2c2c2c;">Nueva venta en Astrokaleido</h2>
