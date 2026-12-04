@@ -20,6 +20,34 @@ function marcado(texto: string, appUrl: string): string {
     })
 }
 
+const ARCHIVO_PDF = "condiciones-curso-carta-natal-2026-12-04.pdf"
+export const NOMBRE_PDF_CONDICIONES = ARCHIVO_PDF
+
+// HTML del PDF de condiciones (se convierte con scripts/generar-pdf-condiciones.ts).
+export function buildCondicionesHtml(appUrl: string): string {
+  const cuerpo = CONDICIONES.map(
+    (c) =>
+      `<h3>${esc(c.titulo)}</h3>` + c.parrafos.map((t) => `<p>${marcado(t, appUrl)}</p>`).join(""),
+  ).join("")
+  const anexo = ANEXO_DESISTIMIENTO.map((l) => `<p>${esc(l)}</p>`).join("")
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(TITULO_CONDICIONES)}</title>
+<style>
+@page { size: A4; margin: 22mm 20mm; }
+body { font-family: Georgia, serif; color:#2c2c2c; font-size:10.5pt; line-height:1.55; }
+h1 { font-size:17pt; color:#4a3f74; margin:0 0 4pt; }
+.v { color:#7a6e8a; font-size:9.5pt; margin:0 0 16pt; }
+h3 { font-size:11.5pt; color:#4a3f74; border-bottom:1px solid #d9d2e6; padding-bottom:2pt; margin:16pt 0 6pt; page-break-after:avoid; }
+h2 { font-size:13pt; color:#4a3f74; margin:26pt 0 8pt; page-break-before:always; }
+p { margin:0 0 6pt; }
+</style></head><body>
+<h1>${esc(TITULO_CONDICIONES)}</h1>
+<p class="v">Astrokaleido · Versión del ${esc(FECHA_VERSION_CONDICIONES)}</p>
+${cuerpo}
+<h2>Modelo de formulario de desistimiento</h2>
+${anexo}
+</body></html>`
+}
+
 export function buildCursoEmail(opts: {
   name: string
   appUrl: string
@@ -28,40 +56,41 @@ export function buildCursoEmail(opts: {
   inicioAnticipado: boolean
 }): string {
   const { name, appUrl, fraccionado, fechaAceptacion, inicioAnticipado } = opts
-  const p = (t: string) => `<p style="font-size:15px; line-height:1.7; margin:0 0 16px;">${t}</p>`
-
-  const condiciones = CONDICIONES.map(
-    (c) =>
-      `<h3 style="font-size:14px; color:#4a3f74; margin:18px 0 6px;">${esc(c.titulo)}</h3>` +
-      c.parrafos.map((t) => `<p style="font-size:13px; line-height:1.6; margin:0 0 8px;">${marcado(t, appUrl)}</p>`).join(""),
-  ).join("")
-
-  const anexo = ANEXO_DESISTIMIENTO.map((l) => `<p style="font-size:13px; line-height:1.6; margin:0 0 6px;">${esc(l)}</p>`).join("")
+  const p = (t: string) => `<p style="font-size:16px; line-height:1.75; margin:0 0 20px;">${t}</p>`
+  const fila = (etiqueta: string, valor: string) =>
+    `<tr><td style="padding:7px 12px 7px 0; vertical-align:top; color:#4a3f74; font-size:15px; white-space:nowrap;">◆ <strong>${etiqueta}</strong></td><td style="padding:7px 0; font-size:15px; line-height:1.5;">${valor}</td></tr>`
+  const pago = fraccionado
+    ? "En dos plazos. El segundo vence el 13 de febrero de 2027 y te envío el enlace de pago por email antes del 10 de febrero."
+    : "Pago único, ya realizado."
 
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0; padding:0; background-color:#ede8f3;">
-  <div style="max-width:600px; margin:40px auto; background:#fff; padding:48px; border-radius:8px; font-family:Georgia,serif; color:#2c2c2c;">
-    <p style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#4a3f74; font-weight:600; margin:0 0 36px;">Astrokaleido</p>
-    <h1 style="font-size:22px; font-weight:normal; margin:0 0 28px; line-height:1.4; color:#4a3f74;">Hola ${esc(name)},</h1>
-    ${p("Tu inscripción al curso <strong>«Tu carta natal: de las partes al todo»</strong> está confirmada. Gracias por confiar en mí.")}
-    ${p("Empezamos el sábado 16 de enero de 2027, de 11:00 a 13:00 (hora de Barcelona), por Zoom. Unos días antes te enviaré por email el enlace para conectarte. Las inscripciones cierran el 12 de enero y el 13 de enero te confirmo si hemos alcanzado el mínimo de personas para empezar.")}
-    ${fraccionado ? p("Has elegido el pago en dos plazos. El segundo vence el 13 de febrero de 2027 y te enviaré el enlace de pago por email antes del 10 de febrero.") : ""}
-    ${inicioAnticipado ? p("Has solicitado expresamente que el curso empiece en la fecha prevista, aunque aún no hayan pasado 14 días desde tu inscripción.") : ""}
-    ${p("Puedes responder a este email para cualquier duda.")}
+  <div style="max-width:600px; margin:40px auto; background:#fff; border-radius:8px; overflow:hidden; font-family:Georgia,serif; color:#2c2c2c;">
+    <img src="${appUrl}/email/cabecera-curso.png" width="600" alt="Tu carta natal: de las partes al todo" style="display:block; width:100%; max-width:600px; height:auto;">
+    <div style="padding:40px 48px 48px;">
+    <h1 style="font-size:22px; font-weight:normal; margin:0 0 24px; line-height:1.4; color:#4a3f74;">Hola ${esc(name)},</h1>
+    ${p("Gracias por apuntarte al curso. Tu inscripción está confirmada y a continuación tienes toda la información en un solo bloque, para que la tengas a mano.")}
 
-    <h2 style="font-size:16px; color:#4a3f74; margin:32px 0 10px; border-top:1px solid #ece7f3; padding-top:24px;">Tu derecho de desistimiento</h2>
-    ${p("Tienes derecho a desistir de esta compra en 14 días naturales desde la fecha de compra, sin dar explicaciones. Para hacerlo, escribe a <a href=\"mailto:hola@astrokaleido.com\" style=\"color:#4a3f74;\">hola@astrokaleido.com</a> indicando tu nombre y el email con el que compraste, o usa el modelo de formulario que tienes al final de este email. Más detalles en el apartado 5 de las condiciones.")}
+    <div style="background:#f5f2f9; border-radius:6px; padding:16px 24px; margin:0 0 24px;">
+      <table role="presentation" cellspacing="0" cellpadding="0" style="width:100%; border-collapse:collapse;">
+        ${fila("Inicio", "sábado 16 de enero de 2027")}
+        ${fila("Horario", "sábados de 11:00 a 13:00 (hora de Barcelona)")}
+        ${fila("Duración", "12 clases, hasta el 10 de abril (el 27 de marzo no hay clase)")}
+        ${fila("Dónde", "por Zoom, en directo")}
+        ${fila("Grabaciones", "disponibles durante los tres meses siguientes al final del curso")}
+        ${fila("Pago", pago)}
+      </table>
+    </div>
 
-    <h2 style="font-size:16px; color:#4a3f74; margin:32px 0 6px; border-top:1px solid #ece7f3; padding-top:24px;">Condiciones aceptadas</h2>
-    <p style="font-size:12px; color:#7a6e8a; margin:0 0 6px;">${esc(TITULO_CONDICIONES)}. Versión del ${esc(FECHA_VERSION_CONDICIONES)}. Aceptadas el ${esc(fechaAceptacion)}.</p>
-    ${condiciones}
+    ${p("A más tardar el 13 de enero te confirmo si somos suficientes para empezar. Unos días antes del 16 te envío el enlace de Zoom. Mientras tanto, si tienes cualquier duda, responde a este email y lo hablamos.")}
+    ${p(`Te adjunto en PDF las condiciones del curso, que aceptaste el ${esc(fechaAceptacion)}. Guárdalas por si quieres consultarlas.`)}
+    ${p(`Te recuerdo también que, en cumplimiento de la ley, tienes derecho a desistir de la compra en 14 días naturales, sin dar explicaciones. Solo tienes que escribirme a <a href="mailto:hola@astrokaleido.com" style="color:#4a3f74;">hola@astrokaleido.com</a> con tu nombre y el email con el que compraste, o usar el formulario que va al final del PDF.${inicioAnticipado ? " Como pediste que el curso empiece en la fecha prevista, si desistes una vez comenzadas las clases se descontará la parte proporcional de las sesiones recibidas." : ""}`)}
+    ${p("Espero que podamos compartir juntas esta experiencia. Me hace ilusión que estés en el grupo.")}
 
-    <h2 style="font-size:16px; color:#4a3f74; margin:32px 0 6px; border-top:1px solid #ece7f3; padding-top:24px;">Modelo de formulario de desistimiento</h2>
-    ${anexo}
-
-    <p style="font-size:16px; line-height:1.75; margin:32px 0 0;">Un abrazo,<br><strong>Sylvia Llorente</strong><br><span style="color:#AA9CB8;">Astrokaleido</span></p>
+    <p style="font-size:16px; line-height:1.75; margin:28px 0 0;">Un abrazo,<br><strong>Sylvia Llorente</strong><br><span style="color:#AA9CB8;">Astrokaleido</span></p>
+    </div>
   </div>
 </body>
 </html>`

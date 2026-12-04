@@ -3,7 +3,7 @@ import Stripe from "stripe"
 import { Resend } from "resend"
 import { getProductDownloads, getVariationDownloads } from "@/lib/woocommerce"
 import { signDownloadUrl } from "@/lib/signed-url"
-import { buildCursoEmail } from "@/lib/email-curso"
+import { buildCursoEmail, NOMBRE_PDF_CONDICIONES } from "@/lib/email-curso"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2024-06-20" })
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -87,6 +87,7 @@ export async function POST(req: NextRequest) {
       from: FROM,
       replyTo: REPLY_TO,
       to: customerEmail,
+      ...(esCurso ? { attachments: [{ filename: NOMBRE_PDF_CONDICIONES, path: `${APP_URL}/docs/${NOMBRE_PDF_CONDICIONES}` }] } : {}),
       subject: esCurso
         ? "Tu inscripción al curso «Tu carta natal: de las partes al todo»"
         : isServicio

@@ -19,7 +19,7 @@ export const CONDICIONES: { titulo: string; parrafos: string[] }[] = [
   {
     "titulo": "1. Quién imparte el curso",
     "parrafos": [
-      "Sylvia Llorente Suárez (Astrokaleido), NIF 45960967K. Contacto: hola@astrokaleido.com. Domicilio y demás datos identificativos en el [Aviso legal](enlace)."
+      "Sylvia Llorente Suárez (Astrokaleido), NIF 45960967K. Contacto: hola@astrokaleido.com. Domicilio y demás datos identificativos en el [aviso legal](/aviso-legal)."
     ]
   },
   {
@@ -68,7 +68,7 @@ export const CONDICIONES: { titulo: string; parrafos: string[] }[] = [
   {
     "titulo": "9. Protección de datos",
     "parrafos": [
-      "Trato tus datos (incluidos los de nacimiento que me facilites para tu carta natal) para gestionar tu inscripción y el curso. Los datos de pago los gestiona Stripe, y uso Zoom, Brevo y herramientas de Google (Drive, Classroom) para las clases, las grabaciones y los emails. Puedes ejercer tus derechos escribiendo a hola@astrokaleido.com. Más información en la política de privacidad."
+      "Trato tus datos (incluidos los de nacimiento que me facilites para tu carta natal) para gestionar tu inscripción y el curso. Los datos de pago los gestiona Stripe, y uso Zoom, Brevo y herramientas de Google (Drive, Classroom) para las clases, las grabaciones y los emails. Puedes ejercer tus derechos escribiendo a hola@astrokaleido.com. Más información en la [política de privacidad](/politica-privacidad)."
     ]
   },
   {
