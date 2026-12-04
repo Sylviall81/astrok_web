@@ -52,6 +52,12 @@ export default function PoliticaPrivacidadPage() {
                 clase abierta.
               </li>
               <li>
+                <strong>Curso de pago:</strong> gestión de tu inscripción y del cobro, impartición de las
+                clases por videollamada, grabación de las sesiones para el alumnado matriculado, y envío del
+                email de confirmación y de las comunicaciones del curso. Para tu carta natal, los datos de
+                nacimiento que decidas facilitarme.
+              </li>
+              <li>
                 <strong>Contacto:</strong> gestión y respuesta a las consultas recibidas a través
                 del formulario de contacto.
               </li>
@@ -77,7 +83,17 @@ export default function PoliticaPrivacidadPage() {
                 (art. 6.1.a y 6.1.f RGPD).
               </li>
               <li>
-                <strong>Servicios contratados:</strong> ejecución de un contrato (art. 6.1.b RGPD).
+                <strong>Servicios contratados y curso de pago:</strong> ejecución de un contrato
+                (art. 6.1.b RGPD).
+              </li>
+              <li>
+                <strong>Grabación de tu imagen y tu voz en las sesiones del curso:</strong> tu consentimiento
+                expreso al marcar la casilla correspondiente (art. 6.1.a RGPD). Puedes participar con la
+                cámara apagada y por el chat.
+              </li>
+              <li>
+                <strong>Obligaciones fiscales y contables:</strong> cumplimiento de una obligación legal
+                (art. 6.1.c RGPD).
               </li>
             </ul>
 
@@ -89,15 +105,29 @@ export default function PoliticaPrivacidadPage() {
               En el caso del newsletter, hasta que retires tu consentimiento. Transcurrido el plazo
               necesario, los datos serán eliminados o anonimizados.
             </p>
+            <p>
+              Las grabaciones de las sesiones del curso estarán disponibles para el alumnado durante los
+              tres meses siguientes a la finalización del curso. Los datos de facturación y de pago se
+              conservan durante los plazos que exige la normativa fiscal y mercantil.
+            </p>
 
             <h2 className="text-2xl font-lato font-semibold text-primary mt-8 mb-4">
               5. Destinatarios
             </h2>
             <p>
-              Tus datos no serán cedidos a terceros salvo obligación legal. Para la gestión del
-              newsletter y de la preinscripción al curso utilizamos Brevo, servicio de envío de email.
-              Para los avisos internos y las respuestas del formulario de contacto utilizamos Resend.
-              Ambos operan bajo las garantías adecuadas conforme al RGPD.
+              Tus datos no serán cedidos a terceros salvo obligación legal. Para prestar los servicios
+              utilizamos proveedores que tratan datos por nuestra cuenta:
+            </p>
+            <ul>
+              <li><strong>Brevo:</strong> envío de la newsletter, de la preinscripción y de los emails del curso.</li>
+              <li><strong>Resend:</strong> avisos internos y respuestas del formulario de contacto.</li>
+              <li><strong>Stripe:</strong> pago con tarjeta. Los datos de la tarjeta los trata Stripe y no llegan a esta web.</li>
+              <li><strong>Zoom:</strong> impartición y grabación de las clases por videollamada.</li>
+              <li><strong>Google (Drive, Classroom):</strong> alojamiento de las grabaciones y materiales del curso, con acceso restringido al alumnado matriculado.</li>
+            </ul>
+            <p>
+              Alguno de estos proveedores puede tratar datos fuera del Espacio Económico Europeo, siempre
+              bajo las garantías adecuadas conforme al RGPD.
             </p>
 
             <h2 className="text-2xl font-lato font-semibold text-primary mt-8 mb-4">

@@ -77,7 +77,17 @@ export default function AvisoLegalPage() {
             <h2 className="text-2xl font-lato font-semibold text-primary mt-8 mb-4">5. Ley aplicable y jurisdicción</h2>
             <p>
               El presente Aviso Legal se rige por la legislación española. Para la resolución de
-              cualquier conflicto, las partes se someten a los Juzgados y Tribunales de Barcelona.
+              cualquier conflicto, las partes se someten a los Juzgados y Tribunales de Barcelona,
+              sin perjuicio del fuero que corresponda a las personas consumidoras conforme a la normativa
+              aplicable.
+            </p>
+
+            <h2 className="text-2xl font-lato font-semibold text-primary mt-8 mb-4">6. Hojas de reclamación</h2>
+            <p>
+              Hay hojas oficiales de queja, reclamación y denuncia a disposición de las personas
+              consumidoras. Puedes solicitarlas y enviarlas por correo electrónico a{" "}
+              <a href="mailto:hola@astrokaleido.com"><EmailText /></a>. Si prefieres hacerlo por correo
+              postal, solicítame la dirección a ese mismo correo y te la facilito.
             </p>
           </div>
         </div>
