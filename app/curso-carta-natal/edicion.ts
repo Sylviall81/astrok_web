@@ -33,3 +33,14 @@ export const EDICION = {
   confirmacionMinimo: "13 de enero",
   inicioAlternativo: "30 de enero",
 }
+
+// Inscripción con pago (ficha del producto en la tienda; categoría oculta "cursos")
+export const ENLACE_INSCRIPCION =
+  "/tienda/inscripcion-curso-carta-natal?utm_source=landing&utm_medium=web&utm_campaign=curso"
+
+// Precios publicados en la landing. Los reales se cobran desde WooCommerce (oferta programada hasta el 21 de dic.).
+// El 22 de diciembre: simplificar los textos que citan el pronto pago.
+export const PRECIOS = {
+  prontoPago: { total: "270 €", plazo: "135 €", hasta: "21 de diciembre" },
+  normal: { total: "320 €", plazo: "160 €", desde: "22 de diciembre" },
+} as const

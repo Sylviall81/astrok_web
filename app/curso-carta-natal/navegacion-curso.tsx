@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Home, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { ENLACE_INSCRIPCION } from "./edicion"
 
 // Única barra de la landing: el navbar general se oculta en esta ruta (components/navbar.tsx).
 // Escritorio: una fila. Móvil: logo, casita, modo oscuro y "Apúntame" en pequeño (en dos líneas) arriba;
@@ -76,10 +77,10 @@ export function NavegacionCurso() {
             {oscuro ? <Sun className="h-5 w-5 stroke-[1.5]" /> : <Moon className="h-5 w-5 stroke-[1.5]" />}
           </button>
           <a
-            href="#preinscripcion"
+            href={ENLACE_INSCRIPCION}
             className="flex min-h-9 max-w-[6.5rem] items-center rounded-lg bg-primary px-3 py-1 text-center text-xs font-semibold leading-tight text-white transition-all hover:bg-opacity-90 lg:min-h-10 lg:max-w-none lg:px-6 lg:py-0 lg:text-sm"
           >
-            Apúntame
+            Me apunto
           </a>
         </div>
       </div>
