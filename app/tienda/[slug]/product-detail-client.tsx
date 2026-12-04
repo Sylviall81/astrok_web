@@ -71,6 +71,21 @@ const cleanHtml = useMemo(() => {
 
   const displayPrice = selectedVariation?.price || product.price || "0"
   const faltaElegirModalidad = pedirModalidad && !selectedVariation
+  // Aviso de precio de pronto pago: solo mientras la oferta programada siga vigente (fecha de fin en hora de Madrid)
+  const avisoProntoPago = (() => {
+    if (!pedirModalidad) return null
+    const enOferta = variations.filter(v => v.sale_price && v.date_on_sale_to)
+    if (enOferta.length === 0) return null
+    const fin = enOferta[0].date_on_sale_to!.slice(0, 10)
+    const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date())
+    if (hoy > fin) return null
+    const fmt = (d: Date) => new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }).format(d)
+    const [y, m, d] = fin.split("-").map(Number)
+    const dia = new Date(Date.UTC(y, m - 1, d, 12))
+    const siguiente = new Date(Date.UTC(y, m - 1, d + 1, 12))
+    const normal = Math.max(...enOferta.map(v => parseFloat(v.regular_price || v.price)))
+    return `Precio de pronto pago hasta el ${fmt(dia)}. Desde el ${fmt(siguiente)}: ${formatPrice(String(normal))} en total, en pago único o en dos plazos.`
+  })()
   // Precio total del curso (la modalidad más cara es el pago único; el fraccionado es la mitad por plazo)
   const precioTotalCurso = (() => {
     if (!pedirModalidad || variations.length === 0) return null
@@ -202,6 +217,7 @@ const cleanHtml = useMemo(() => {
                     </option>
                   ))}
                 </select>
+                {avisoProntoPago && <p className="mt-2 text-sm text-muted-foreground">{avisoProntoPago}</p>}
               </div>
             )}
 

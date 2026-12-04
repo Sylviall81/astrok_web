@@ -73,6 +73,7 @@ export type WCVariation = {
   price: string
   regular_price: string
   sale_price: string
+  date_on_sale_to?: string | null   // fin de la oferta programada, hora local de la web ("2026-12-21T23:59:59")
   attributes: { id: number; name: string; option: string }[]
   stock_status: string
   status?: string        // "publish" | "private" | "draft"
