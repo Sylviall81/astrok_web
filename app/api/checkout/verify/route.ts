@@ -81,12 +81,15 @@ export async function GET(request: Request) {
     }
 
     const hasDownloadables = downloadableProducts.length > 0
+    // Los cursos llevan en la sesión la versión de condiciones aceptada (la pone /api/checkout)
+    const esCurso = Boolean(session.metadata?.condiciones_version)
 
     return NextResponse.json({
       paid: true,
       customerEmail,
       downloadableProducts,
       hasDownloadables,
+      esCurso,
       wcError,
     })
   } catch (error) {

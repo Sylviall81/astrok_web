@@ -26,6 +26,7 @@ function CheckoutSuccessPage() {
   const [customerEmail, setCustomerEmail] = useState<string | null>(null)
   const [downloadableProducts, setDownloadableProducts] = useState<DownloadProduct[]>([])
   const [hasDownloadables, setHasDownloadables] = useState(false)
+  const [esCurso, setEsCurso] = useState(false)
   const [wcError, setWcError] = useState<string | null>(null)
   const [fatalError, setFatalError] = useState<string | null>(null)
 
@@ -51,6 +52,7 @@ function CheckoutSuccessPage() {
           setCustomerEmail(data.customerEmail)
           setDownloadableProducts(data.downloadableProducts || [])
           setHasDownloadables(data.hasDownloadables ?? false)
+          setEsCurso(data.esCurso ?? false)
           setWcError(data.wcError ?? null)
         }
       })
@@ -149,8 +151,16 @@ function CheckoutSuccessPage() {
               </div>
             )}
 
+            {/* Curso */}
+            {esCurso && (
+              <p className="text-muted-foreground mb-8">
+                Gracias por tu inscripción. Te he enviado por email la confirmación con los datos del curso y las
+                condiciones en PDF. Si no la ves en unos minutos, revisa la carpeta de spam.
+              </p>
+            )}
+
             {/* Servicio (sin descargables) */}
-            {!hasDownloadables && !wcError && (
+            {!hasDownloadables && !wcError && !esCurso && (
               <p className="text-muted-foreground mb-8">
                 Gracias por tu compra. Nos pondremos en contacto contigo pronto para coordinar tu sesión.
               </p>
