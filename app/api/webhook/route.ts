@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
   // Los cursos llevan en la sesión de Stripe la versión de condiciones aceptada (la pone /api/checkout)
   const esCurso = Boolean(session.metadata?.condiciones_version)
   const isServicio = !esCurso && downloadLinks.length === 0
-  const fraccionado = lineItems.some((item) => /fraccionad/i.test((item.price?.product as Stripe.Product)?.name ?? ""))
+  const fraccionado = lineItems.some((item) => /fraccionad|dos plazos/i.test((item.price?.product as Stripe.Product)?.name ?? ""))
   const instante = new Date(session.metadata?.aceptacion_fecha ?? Date.now())
   const fechaAceptacion =
     instante.toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", dateStyle: "long" }) +
