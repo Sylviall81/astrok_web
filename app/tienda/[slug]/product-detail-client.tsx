@@ -10,6 +10,7 @@ import { useNotification } from "@/context/notification-context"
 import { useCart } from "@/context/cart-context"
 import type { WCProduct, WCVariation } from "@/lib/woocommerce"
 import { sanitizeHtml } from "@/lib/sanitize"
+import { SLUG_CATEGORIA_CURSOS } from "@/lib/condiciones-curso"
 
 
 
@@ -29,7 +30,11 @@ export function ProductDetailClient({
     [products, initialProduct],
   )
   const [variations, setVariations] = useState<WCVariation[]>(initialVariations)
-  const [selectedVariation, setSelectedVariation] = useState<WCVariation | null>(initialVariations[0] ?? null)
+  // En los cursos no se preselecciona ninguna modalidad: así el precio no se confunde con el del primer plazo
+  const pedirModalidad = initialProduct.categories?.some(c => c.slug === SLUG_CATEGORIA_CURSOS) ?? false
+  const [selectedVariation, setSelectedVariation] = useState<WCVariation | null>(
+    pedirModalidad ? null : (initialVariations[0] ?? null),
+  )
   const [selectedImage, setSelectedImage] = useState<string | null>(initialProduct.images?.[0]?.src ?? null)
   const { showNotification } = useNotification()
   const { addToCart } = useCart()
@@ -43,10 +48,10 @@ export function ProductDetailClient({
       .then(data => {
         if (!Array.isArray(data)) return
         setVariations(data)
-        setSelectedVariation(data[0] ?? null)
+        setSelectedVariation(pedirModalidad ? null : (data[0] ?? null))
       })
       .catch(err => console.error("Error cargando variaciones:", err))
-  }, [initialVariations.length, product.id, product.type, product.variations])
+  }, [initialVariations.length, product.id, product.type, product.variations, pedirModalidad])
 
   const formatPrice = (price: string) => {
     return new Intl.NumberFormat("es-ES", {
@@ -65,6 +70,13 @@ const cleanHtml = useMemo(() => {
 }, [product])
 
   const displayPrice = selectedVariation?.price || product.price || "0"
+  const faltaElegirModalidad = pedirModalidad && !selectedVariation
+  // Precio total del curso (la modalidad más cara es el pago único; el fraccionado es la mitad por plazo)
+  const precioTotalCurso = (() => {
+    if (!pedirModalidad || variations.length === 0) return null
+    const unica = variations.reduce((a, b) => (parseFloat(b.price) > parseFloat(a.price) ? b : a))
+    return { actual: parseFloat(unica.price), regular: parseFloat(unica.regular_price || unica.price) }
+  })()
 
  
 
@@ -79,6 +91,10 @@ const cleanHtml = useMemo(() => {
   }
 
   const handleAddToCart = () => {
+    if (faltaElegirModalidad) {
+      showNotification("error", "Elige una modalidad", "Elige cómo quieres pagar para añadirlo al carrito.")
+      return
+    }
     const productToAdd = selectedVariation
       ? {
           ...product,
@@ -140,7 +156,21 @@ const cleanHtml = useMemo(() => {
             <h1 className="font-lato text-3xl md:text-4xl font-semibold mb-4">{product.name}</h1>
 
             <p className="text-2xl font-semibold text-primary mb-6">
-              {formatPrice(displayPrice)}
+              {faltaElegirModalidad ? (
+                precioTotalCurso ? (
+                  <>
+                    {precioTotalCurso.regular > precioTotalCurso.actual && (
+                      <span className="mr-2 text-lg font-normal text-muted-foreground line-through">
+                        {formatPrice(String(precioTotalCurso.regular))}
+                      </span>
+                    )}
+                    {formatPrice(String(precioTotalCurso.actual))}
+                    <span className="ml-2 text-base font-normal text-muted-foreground">en pago único o fraccionado</span>
+                  </>
+                ) : null
+              ) : (
+                formatPrice(displayPrice)
+              )}
             </p>
 
             {categoria && (
@@ -161,6 +191,11 @@ const cleanHtml = useMemo(() => {
                   value={selectedVariation?.id.toString() ?? ""}
                   onChange={e => handleVariationChange(e.target.value)}
                 >
+                  {pedirModalidad && (
+                    <option value="" disabled>
+                      Elige una modalidad
+                    </option>
+                  )}
                   {variations.map(v => (
                     <option key={v.id} value={v.id.toString()}>
                       {v.attributes.map(a => a.option).join(", ")} — {formatPrice(v.price)}
@@ -191,7 +226,11 @@ const cleanHtml = useMemo(() => {
                   {product.button_text || "Saber más"}
                 </a>
               ) : (
-                <Button onClick={handleAddToCart} className="btn-primary w-full hover:bg-primary/90 text-base py-5">
+                <Button
+                  onClick={handleAddToCart}
+                  disabled={faltaElegirModalidad}
+                  className="btn-primary w-full hover:bg-primary/90 text-base py-5"
+                >
                   <ShoppingCart className="mr-2 h-4 w-4" />
                   Añadir al carrito
                 </Button>

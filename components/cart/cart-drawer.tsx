@@ -6,11 +6,34 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { CartItem } from "./cart-item"
 import { useCart } from "@/context/cart-context"
 import { useNotification } from "@/context/notification-context"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { CondicionesCompletas, TextoMinimo } from "@/components/curso/texto-condiciones"
+import {
+  requiereInicioAnticipado,
+  SLUG_CATEGORIA_CURSOS,
+  TEXTO_CASILLAS,
+  TEXTO_PEDIDO_CON_OBLIGACION,
+  TEXTO_PROTECCION_DATOS,
+} from "@/lib/condiciones-curso"
 
 export function CartDrawer() {
   const { cartItems, updateQuantity, removeItem, totalItems, totalPrice, isCartOpen, setIsCartOpen } = useCart()
   const [isLoading, setIsLoading] = useState(false)
+  const cajaRef = useRef<HTMLDivElement>(null)
+  const [leidas, setLeidas] = useState(false)
+  const [aceptaCondiciones, setAceptaCondiciones] = useState(false)
+  const [aceptaInicio, setAceptaInicio] = useState(false)
+  const [aceptaGrabacion, setAceptaGrabacion] = useState(false)
+  const hayCurso = cartItems.some((item) => item.product.categories?.some((c) => c.slug === SLUG_CATEGORIA_CURSOS))
+  const comprobarScroll = () => {
+    const el = cajaRef.current
+    if (el && el.scrollTop + el.clientHeight >= el.scrollHeight - 8) setLeidas(true)
+  }
+  useEffect(() => {
+    if (hayCurso && isCartOpen) setTimeout(comprobarScroll, 50)
+  }, [hayCurso, isCartOpen])
+  const pideInicio = hayCurso && requiereInicioAnticipado()
+  const faltanCasillas = hayCurso && !(aceptaCondiciones && aceptaGrabacion && (!pideInicio || aceptaInicio))
   const { showNotification } = useNotification()
 
   const formatPrice = (price: number) => {
@@ -22,6 +45,10 @@ export function CartDrawer() {
 
   const handleCheckout = async () => {
     if (cartItems.length === 0) return
+    if (faltanCasillas) {
+      showNotification("error", "Faltan casillas", "Marca las casillas de aceptación para continuar.")
+      return
+    }
     setIsLoading(true)
 
     try {
@@ -35,6 +62,7 @@ export function CartDrawer() {
             variationId: item.variationId ?? null,
             quantity: item.quantity,
           })),
+          consent: hayCurso ? { condiciones: aceptaCondiciones, inicioAnticipado: aceptaInicio, grabacion: aceptaGrabacion } : undefined,
         }),
       })
 
@@ -105,13 +133,38 @@ export function CartDrawer() {
                 <span className="text-base font-medium">Total</span>
                 <span className="text-xl font-semibold">{formatPrice(totalPrice)}</span>
               </div>
+              {hayCurso && (
+                <div className="space-y-3 text-left">
+                  <p className="text-sm font-semibold">Condiciones del curso</p>
+                  <div ref={cajaRef} onScroll={comprobarScroll} tabIndex={0} className="max-h-56 overflow-y-auto rounded-md border bg-white/60 p-3">
+                    <CondicionesCompletas />
+                  </div>
+                  {!leidas && <p className="text-xs text-muted-foreground">Desplázate hasta el final de las condiciones para poder aceptarlas.</p>}
+                  <label className={`flex items-start gap-2 text-xs leading-snug ${leidas ? "cursor-pointer" : "opacity-50"}`}>
+                    <input type="checkbox" disabled={!leidas} checked={aceptaCondiciones} onChange={(e) => setAceptaCondiciones(e.target.checked)} className="w-4 h-4 mt-0.5 shrink-0 cursor-pointer accent-primary" />
+                    <span><TextoMinimo texto={TEXTO_CASILLAS.condiciones} /></span>
+                  </label>
+                  {pideInicio && (
+                    <label className={`flex items-start gap-2 text-xs leading-snug ${leidas ? "cursor-pointer" : "opacity-50"}`}>
+                      <input type="checkbox" disabled={!leidas} checked={aceptaInicio} onChange={(e) => setAceptaInicio(e.target.checked)} className="w-4 h-4 mt-0.5 shrink-0 cursor-pointer accent-primary" />
+                      <span>{TEXTO_CASILLAS.inicioAnticipado}</span>
+                    </label>
+                  )}
+                  <label className={`flex items-start gap-2 text-xs leading-snug ${leidas ? "cursor-pointer" : "opacity-50"}`}>
+                    <input type="checkbox" disabled={!leidas} checked={aceptaGrabacion} onChange={(e) => setAceptaGrabacion(e.target.checked)} className="w-4 h-4 mt-0.5 shrink-0 cursor-pointer accent-primary" />
+                    <span>{TEXTO_CASILLAS.grabacion}</span>
+                  </label>
+                  <p className="text-xs text-muted-foreground"><TextoMinimo texto={TEXTO_PROTECCION_DATOS} /></p>
+                </div>
+              )}
               <Button
                 className="w-full bg-primary hover:bg-primary/90"
                 onClick={handleCheckout}
-                disabled={isLoading}
+                disabled={isLoading || faltanCasillas}
               >
-                {isLoading ? "Procesando..." : "Finalizar compra"}
+                {isLoading ? "Procesando..." : hayCurso ? "Pagar" : "Finalizar compra"}
               </Button>
+              {hayCurso && <p className="text-xs text-center text-muted-foreground">{TEXTO_PEDIDO_CON_OBLIGACION}</p>}
             </div>
           </>
         )}

@@ -265,6 +265,7 @@ export type ChargeableItem = {
   price: string
   image: string | null
   downloadable: boolean
+  esCurso: boolean
 }
 
 const isWCNotFound = (err: unknown) =>
@@ -298,6 +299,7 @@ export async function getChargeableItem(productId: number, variationId: number |
     price: product.price,
     image: product.images?.[0]?.src ?? null,
     downloadable: product.downloadable,
+    esCurso: product.categories?.some(c => c.slug === "cursos") ?? false,
   }
 
   if (variationId) {
@@ -316,6 +318,7 @@ export async function getChargeableItem(productId: number, variationId: number |
       price: variation.price,
       image: variation.image?.src || item.image,
       downloadable: variation.downloadable ?? product.downloadable,
+      esCurso: item.esCurso,
     }
   }
 
