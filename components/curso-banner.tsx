@@ -1,8 +1,13 @@
 import Link from "next/link"
-import { EDICION } from "@/app/curso-carta-natal/edicion"
+import { EDICION, PRECIOS } from "@/app/curso-carta-natal/edicion"
+
+// Misma ficha de compra que la landing, con la portada como origen en la analítica.
+const ENLACE_INSCRIPCION_PORTADA =
+  "/tienda/inscripcion-curso-carta-natal?utm_source=portada&utm_medium=web&utm_campaign=curso"
 
 // Aviso del curso en la portada, entre "Sobre mí" y "Servicios destacados". Es la cabecera de la landing
-// (app/curso-carta-natal) en versión corta. TEMPORAL: mientras la inscripción sea solo una lista de interesados.
+// (app/curso-carta-natal) en versión corta, con inscripciones abiertas. La línea del precio de lanzamiento
+// (PRECIOS.prontoPago.hasta) hay que quitarla el 22 de diciembre, junto con los textos de pronto pago de la landing.
 // Para quitarlo, borrar <CursoBanner /> de app/page.tsx. Año, plazas y fecha salen de edicion.ts.
 export default function CursoBanner() {
   return (
@@ -33,14 +38,17 @@ export default function CursoBanner() {
             Online y en directo · {EDICION.semanas} sábados desde el {EDICION.inicio} · Sin conocimientos previos
           </p>
           <p className="mb-3 font-lato text-xl font-semibold leading-tight text-white md:text-2xl">
-            Apertura de inscripciones en diciembre
+            Inscripciones abiertas
+          </p>
+          <p className="mb-3 -mt-1 text-base text-white/85 md:text-lg">
+            Aprovecha el precio especial de lanzamiento, solo hasta el {PRECIOS.prontoPago.hasta}
           </p>
           <div className="flex flex-col items-center justify-center gap-2.5">
             <Link
-              href="/curso-carta-natal#preinscripcion"
+              href={ENLACE_INSCRIPCION_PORTADA}
               className="inline-block rounded-lg bg-white px-10 py-3 font-lora text-lg font-semibold text-primary shadow-md transition-all hover:bg-accent hover:text-white"
             >
-              Apúntame a la lista
+              Me apunto
             </Link>
             <Link
               href="/curso-carta-natal"
