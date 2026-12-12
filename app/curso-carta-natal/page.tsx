@@ -15,6 +15,7 @@ import {
   PreguntasFrecuentes,
   Preinscripcion,
 } from "./secciones"
+import { CLASE_ABIERTA_ACTIVA } from "./edicion"
 
 // Landing del curso. Indexable, en sitemap.ts y enlazada desde el menú y el pie de página.
 // Comprobado el 25/11/2026 que no queda ningún [PENDIENTE] en la página.
@@ -63,7 +64,7 @@ export default function CursoCartaNatalPage() {
       <Recorrido />
       <Fechas />
       <Precio />
-      <ClaseAbierta />
+      {CLASE_ABIERTA_ACTIVA && <ClaseAbierta />}
       <QuienSoy />
       <Testimonios />
       <PreguntasFrecuentes />

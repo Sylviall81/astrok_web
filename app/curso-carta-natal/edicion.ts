@@ -4,7 +4,7 @@
 export const EDICION = {
   anio: "2027",
 
-  // Clase abierta y gratuita
+  // Clase abierta y gratuita (los datos se conservan para la próxima; el interruptor CLASE_ABIERTA_ACTIVA está más abajo)
   claseAbierta: {
     nombre: "Tres maneras de ser tú: Sol, Luna y Ascendente",
     dia: "sábado",
@@ -33,6 +33,10 @@ export const EDICION = {
   confirmacionMinimo: "13 de enero",
   inicioAlternativo: "30 de enero",
 }
+
+// Interruptor de la clase abierta. false = oculta la sección, el enlace "Clase gratis", la casilla del formulario
+// y los textos que la citan. Para una nueva clase: actualizar EDICION.claseAbierta (arriba) y poner true.
+export const CLASE_ABIERTA_ACTIVA = false
 
 // Inscripción con pago (ficha del producto en la tienda; categoría oculta "cursos")
 export const ENLACE_INSCRIPCION =
