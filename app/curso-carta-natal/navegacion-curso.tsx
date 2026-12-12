@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Home, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
-import { ENLACE_INSCRIPCION } from "./edicion"
+import { CLASE_ABIERTA_ACTIVA, ENLACE_INSCRIPCION } from "./edicion"
 
 // Única barra de la landing: el navbar general se oculta en esta ruta (components/navbar.tsx).
 // Escritorio: una fila. Móvil: logo, casita, modo oscuro y "Apúntame" en pequeño (en dos líneas) arriba;
@@ -16,7 +16,7 @@ const ANCLAS = [
   { href: "#precio", texto: "Inscripciones" },
   { href: "#clase-abierta", texto: "Clase gratis" },
   { href: "#preguntas", texto: "Preguntas", textoMovil: "FAQ" },
-]
+].filter((a) => CLASE_ABIERTA_ACTIVA || a.href !== "#clase-abierta")
 
 
 const LOGO_CLARO = "https://res.cloudinary.com/dgtuiirc7/image/upload/v1742251136/logonegro_snez0h.png"

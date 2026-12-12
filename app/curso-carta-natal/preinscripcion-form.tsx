@@ -3,7 +3,7 @@
 import type React from "react"
 import { useEffect, useState } from "react"
 import { EVENTO_CLASE_ABIERTA } from "./clase-abierta-boton"
-import { EDICION } from "./edicion"
+import { CLASE_ABIERTA_ACTIVA, EDICION } from "./edicion"
 import { EXPERIENCIA, HORARIOS, MOTIVOS } from "./opciones"
 
 // Mismo aspecto que components/contact-form.tsx. Envía a /api/preinscripcion (Brevo).
@@ -98,6 +98,7 @@ export default function PreinscripcionForm() {
   // Marca la casilla de la clase abierta si se llega desde su botón o con ?clase-abierta=1
   useEffect(() => {
     const marcar = () => setForm((prev) => ({ ...prev, claseAbierta: true }))
+    if (!CLASE_ABIERTA_ACTIVA) return
     if (new URLSearchParams(window.location.search).has("clase-abierta")) marcar()
     window.addEventListener(EVENTO_CLASE_ABIERTA, marcar)
     return () => window.removeEventListener(EVENTO_CLASE_ABIERTA, marcar)
@@ -199,15 +200,17 @@ export default function PreinscripcionForm() {
         </div>
       </div>
 
-      <label className="flex min-h-11 lg:min-h-0 items-start gap-2 text-body cursor-pointer">
-        <input
-          type="checkbox"
-          checked={form.claseAbierta}
-          onChange={(e) => set("claseAbierta", e.target.checked)}
-          className={`${checkClass} mt-1`}
-        />
-        Quiero ir a la clase abierta del {EDICION.claseAbierta.fecha}
-      </label>
+      {CLASE_ABIERTA_ACTIVA && (
+        <label className="flex min-h-11 lg:min-h-0 items-start gap-2 text-body cursor-pointer">
+          <input
+            type="checkbox"
+            checked={form.claseAbierta}
+            onChange={(e) => set("claseAbierta", e.target.checked)}
+            className={`${checkClass} mt-1`}
+          />
+          Quiero ir a la clase abierta del {EDICION.claseAbierta.fecha}
+        </label>
+      )}
 
       <div className="grid gap-5 md:grid-cols-2">
         <GrupoRadio

@@ -18,7 +18,7 @@ import {
 import { SCROLL_ANCLA, SeccionCielo } from "./marcadores"
 import CartaEnCapas from "./carta-en-capas"
 import ClaseAbiertaBoton from "./clase-abierta-boton"
-import { EDICION, ENLACE_INSCRIPCION, PRECIOS } from "./edicion"
+import { CLASE_ABIERTA_ACTIVA, EDICION, ENLACE_INSCRIPCION, PRECIOS } from "./edicion"
 import PreinscripcionForm from "./preinscripcion-form"
 
 export { NavegacionCurso } from "./navegacion-curso"
@@ -145,6 +145,7 @@ export function Cabecera() {
           >
             Me apunto
           </a>
+          {CLASE_ABIERTA_ACTIVA && (
           <p className="mt-4 md:mt-5 text-sm text-white/75">
             ¿Quieres probar antes de decidir?{" "}
             <a
@@ -154,6 +155,7 @@ export function Cabecera() {
               Ven a la clase <strong className="font-semibold">gratis</strong>
             </a>
           </p>
+          )}
         </div>
       </div>
     </section>
@@ -857,7 +859,7 @@ export function PreguntasFrecuentes() {
     {
       pregunta: "¿Dejar mis datos me reserva una plaza?",
       respuesta:
-        "No. La plaza se reserva al inscribirte. Dejar tus datos sirve para que te escriba con más información y te avise de la clase abierta.",
+        "No. La plaza se reserva al inscribirte. Dejar tus datos sirve para que te escriba con más información" + (CLASE_ABIERTA_ACTIVA ? " y te avise de la clase abierta." : "."),
     },
     {
       pregunta: "¿Puedo pagar a plazos?",
@@ -924,7 +926,7 @@ export function Preinscripcion() {
         <div className={`${TARJETA} ${TARJETA_BLANCA} max-w-3xl mx-auto p-6 md:p-10`}>
           <Encabezado
             titulo="¿Te interesa? Cuéntame"
-            subtitulo="¿Prefieres que te cuente antes de decidir? Déjame tus datos y te escribiré con más información y el aviso de la clase abierta."
+            subtitulo={`¿Prefieres que te cuente antes de decidir? Déjame tus datos y te escribiré con más información${CLASE_ABIERTA_ACTIVA ? " y el aviso de la clase abierta" : ""}.`}
             centrado
           />
           <PreinscripcionForm />
